@@ -10,6 +10,11 @@ Set-Location $PSScriptRoot
 $slug = (Get-Content $Story -Raw | ConvertFrom-Json).slug
 $whisperPy = Join-Path $env:USERPROFILE '.ai-video-editor\venv\Scripts\python.exe'
 
+if (-not (Test-Path public\ph\hangar_interior_2k.hdr)) {
+  Write-Host "[0/5] fetching CC0 Poly Haven HDRIs/textures"
+  py tools\fetch_assets.py
+}
+
 Write-Host "[1/5] voice (Kokoro)"
 & .\.venv\Scripts\python.exe tools\voice.py $Story
 if (-not $?) { exit 1 }

@@ -36,5 +36,12 @@ Zack D Films–style 3D story Shorts, built entirely in code (Remotion + three.j
 npm install
 py -m venv .venv; .\.venv\Scripts\python.exe -m pip install kokoro-onnx soundfile numpy
 # Kokoro model files -> voice-models\ (kokoro-v1.0.onnx, voices-v1.0.bin) from github.com/thewh1teagle/kokoro-onnx releases
+py tools\fetch_assets.py   # CC0 Poly Haven HDRIs + textures -> public\ph\ (make.ps1 also does this)
 ```
+
+## Cinematic engine (v2)
+- `src/engine/assets.ts`: preloads HDRIs/textures before the 3D canvas mounts (so frame 1 has them).
+- `src/engine/World.tsx`: `HDRI` (real sky/hangar lighting + background), `FilmLook` (depth of field, bloom, ACES, grade, vignette, grain), `Ocean`, `CloudLayer`, `Explosion`.
+- `src/models/CometReal.tsx`: lathe-turned hull with painted/polished-metal bands, torn-skin break, shrapnel.
+- Host character art: `assets/characters/owl-host.webp` (owl rig is the next step).
 Remotion is free for individuals and companies of up to 3 people.

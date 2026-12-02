@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Captions } from './Captions';
 import { SCENES } from './scenes';
 import { cue, FPS, Timing } from './lib';
+import { usePreload } from './engine/assets';
 
 export type ZackProps = { slug: string; timing: Timing | null };
 
@@ -12,12 +13,15 @@ const SceneHost: React.FC<{ name: string; line: Timing['lines'][number]; start: 
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const Scene = SCENES[name];
+  const ready = usePreload();
+  if (!ready) return null;
   return (
     <ThreeCanvas
       width={width}
       height={height}
       shadows
-      gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
+      flat
+      gl={{ antialias: false, toneMapping: THREE.NoToneMapping, powerPreference: 'high-performance' }}
     >
       <Scene t={frame / FPS} dur={dur} line={line} start={start} />
     </ThreeCanvas>
@@ -57,8 +61,6 @@ export const ZackShort: React.FC<ZackProps> = ({ slug, timing }) => {
           </Sequence>
         );
       })}
-      {/* soft vignette like a film lens */}
-      <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)' }} />
       <Captions timing={timing} />
       <Audio src={staticFile(`${slug}/vo.wav`)} />
       <Audio src={staticFile('sfx/music.wav')} volume={0.16} />
