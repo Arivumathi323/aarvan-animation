@@ -4,3 +4,4 @@ out/
 voice-models/
 *.log
 public/ph/
+public/test/

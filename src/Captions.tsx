@@ -30,12 +30,15 @@ export const Captions: React.FC<{ timing: Timing }> = ({ timing }) => {
   const chunks = useMemo(() => chunk(timing), [timing]);
   const c = chunks.find((x) => t >= x.start - 0.03 && t < x.end);
   if (!c) return null;
+  // lift captions above the owl when he explains in the corner
+  const cur = timing.lines.find((l) => t >= l.start - 0.05 && t <= l.end + 0.3);
+  const top = cur && cur.speaker === 'owl' && cur.scene !== 'owlHook' ? '60%' : '78.2%';
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-start', alignItems: 'center' }}>
       <div
         style={{
           position: 'absolute',
-          top: '78.2%',
+          top,
           transform: 'translateY(-50%)',
           width: '90%',
           textAlign: 'center',

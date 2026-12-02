@@ -1,13 +1,13 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { Cam } from './models/Env';
-import { CometReal, CUT_X, Shrapnel } from './models/CometReal';
-import { A, B, Crack, SkinPanel } from './models/Panel';
-import { CloudLayer, Explosion, FilmLook, HDRI, Ocean } from './engine/World';
-import { add3, clamp, cue, easeOut, Line, lerp, lerp3, ramp, rng, shake } from './lib';
+import { Cam } from '../models/Env';
+import { CometReal, CUT_X, Shrapnel } from '../models/CometReal';
+import { A, B, Crack, SkinPanel } from '../models/Panel';
+import { CloudLayer, Explosion, FilmLook, HDRI, Ocean } from '../engine/World';
+import { add3, clamp, cue, easeOut, Line, lerp, lerp3, ramp, rng, shake } from '../lib';
 
-export type SceneProps = { t: number; dur: number; line: Line; start: number };
+import type { SceneProps } from './types';
 const dist = (a: number[], b: number[] = [0, 0, 0]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 const Sun: React.FC<{ pos: [number, number, number]; color?: string; intensity?: number; size?: number }> = ({ pos, color = '#fff1dc', intensity = 3, size = 10 }) => (
@@ -16,8 +16,8 @@ const Sun: React.FC<{ pos: [number, number, number]; color?: string; intensity?:
 );
 
 // ---------- 1. The jet tears apart high above the sea ----------
-const SkyBreakup: React.FC<SceneProps> = ({ t, dur, line, start }) => {
-  const at = cue(line, start, 'tore');
+const SkyBreakup: React.FC<SceneProps & { calm?: boolean }> = ({ t, dur, line, start, calm }) => {
+  const at = calm ? 1e9 : cue(line, start, 'tore');
   const s = ramp(t, at, at + 2.6, easeOut);
   const p = ramp(t, 0, dur);
   const base = lerp3([14, 5.2, 13.5], [9.6, 3.0, 9.4], p);
@@ -261,7 +261,12 @@ const RoundWindow: React.FC<SceneProps> = ({ t, dur }) => {
   );
 };
 
-export const SCENES: Record<string, React.FC<SceneProps>> = {
+// owl hook: the same jet cruising calmly (no break), seen from further back
+const OwlHookSky: React.FC<SceneProps> = (p) => <SkyBreakup {...p} t={p.t - 4} dur={p.dur + 8} calm />;
+
+// scenes for stories/round-windows.json
+export const roundWindowsScenes: Record<string, React.FC<SceneProps>> = {
+  owlHook: OwlHookSky,
   skyBreakup: SkyBreakup,
   secondComet: SecondComet,
   waterTank: WaterTank,

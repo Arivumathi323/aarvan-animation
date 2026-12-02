@@ -3,12 +3,100 @@
   "title": "Why airplane windows are round",
   "voice": "am_michael",
   "speed": 1.12,
+  "owlVoice": "am_puck",
+  "owlSpeed": 1.05,
   "lines": [
-    { "text": "The jet was cruising high above the sea, when suddenly, without any warning, it tore apart in midair.", "scene": "skyBreakup" },
-    { "text": "It was the Comet, the world's first jet airliner, and just months later, a second one broke apart the exact same way.", "scene": "secondComet" },
-    { "text": "So engineers sealed an entire Comet inside a giant tank of water, and pumped it up and down, again and again, like thousands of flights.", "scene": "waterTank" },
-    { "text": "Until finally, the metal split open, right at the corner of a window.", "scene": "crackCorner" },
-    { "text": "You see, the Comet's windows were almost square, and every flight pushed the stress into those sharp corners, until the metal gave way.", "scene": "stressCorners" },
-    { "text": "That's why every airplane window you've ever looked through is round.", "scene": "roundWindow" }
-  ]
+    {
+      "text": "Ever wondered why every airplane window is round? The answer is darker than you think.",
+      "scene": "owlHook",
+      "speaker": "owl",
+      "sfx": [
+        {
+          "src": "wind",
+          "vol": 0.3,
+          "until": "waterTank"
+        }
+      ]
+    },
+    {
+      "text": "The jet was cruising high above the sea, when suddenly, without any warning, it tore apart in midair.",
+      "scene": "skyBreakup",
+      "sfx": [
+        {
+          "src": "boom",
+          "cue": "tore",
+          "offset": -0.05,
+          "vol": 0.7
+        }
+      ]
+    },
+    {
+      "text": "It was the Comet, the world's first jet airliner, and just months later, a second one broke apart the exact same way.",
+      "scene": "secondComet",
+      "sfx": [
+        {
+          "src": "boom",
+          "cue": "broke",
+          "offset": -0.05,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "text": "So engineers sealed an entire Comet inside a giant tank of water, and pumped it up and down, again and again, like thousands of flights.",
+      "scene": "waterTank",
+      "sfx": [
+        {
+          "src": "hum",
+          "vol": 0.25,
+          "until": "crackCorner"
+        },
+        {
+          "src": "pump",
+          "cue": "pumped",
+          "vol": 0.45,
+          "until": "end"
+        }
+      ]
+    },
+    {
+      "text": "Until finally, the metal split open, right at the corner of a window.",
+      "scene": "crackCorner",
+      "sfx": [
+        {
+          "src": "crack",
+          "cue": "split",
+          "offset": -0.03,
+          "vol": 0.8
+        }
+      ]
+    },
+    {
+      "text": "You see, the Comet's windows were almost square, and every flight pushed the stress into those sharp corners, until the metal gave way.",
+      "scene": "stressCorners",
+      "speaker": "owl",
+      "sfx": [
+        {
+          "src": "crack",
+          "cue": "gave",
+          "offset": -0.03,
+          "vol": 0.6
+        }
+      ]
+    },
+    {
+      "text": "That's why every airplane window you've ever looked through is round.",
+      "scene": "roundWindow",
+      "sfx": [
+        {
+          "src": "cabin",
+          "vol": 0.3
+        }
+      ]
+    }
+  ],
+  "music": {
+    "src": "music",
+    "vol": 0.16
+  }
 }

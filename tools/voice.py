@@ -27,8 +27,10 @@ def main(story_path):
     t = LEAD
     lines = []
     for i, line in enumerate(story["lines"]):
-        audio, sr = kok.create(line["text"], voice=story.get("voice", "am_michael"),
-                               speed=story.get("speed", 1.1), lang="en-us")
+        owl = line.get("speaker") == "owl"
+        voice = story.get("owlVoice", "am_puck") if owl else story.get("voice", "am_michael")
+        speed = story.get("owlSpeed", 1.05) if owl else story.get("speed", 1.1)
+        audio, sr = kok.create(line["text"], voice=voice, speed=speed, lang="en-us")
         audio = audio.astype(np.float32)
         # trim leading/trailing near-silence so the line timing is tight
         idx = np.where(np.abs(audio) > 0.01)[0]
@@ -39,8 +41,15 @@ def main(story_path):
         # distribute word times by character weight (+1 for the gap after each word)
         weights = np.array([len(w) + 1.5 for w in words], dtype=float)
         bounds = np.concatenate([[0], np.cumsum(weights)]) / weights.sum() * dur
+        env = None
+        if owl:  # per-frame mouth envelope for the owl's beak (frame 0 = line start)
+            hop = sr // 30
+            rms = np.array([np.sqrt(np.mean(audio[k:k + hop] ** 2)) for k in range(0, len(audio), hop)])
+            e = np.clip(rms / (np.percentile(rms, 95) or 1), 0, 1)
+            e = np.convolve(np.where(e > 0.12, e, 0), [0.25, 0.5, 0.25], mode="same")
+            env = [round(float(x), 3) for x in e]
         lines.append({
-            "i": i, "scene": line["scene"], "text": line["text"],
+            "i": i, "scene": line["scene"], "text": line["text"], "speaker": line.get("speaker", "narrator"), "env": env, "sfx": line.get("sfx", []),
             "start": round(t, 3), "end": round(t + dur, 3),
             "words": [{"w": w, "start": round(t + bounds[k], 3), "end": round(t + bounds[k + 1], 3)}
                       for k, w in enumerate(words)],
@@ -59,7 +68,7 @@ def main(story_path):
     sf.write(out_dir / "vo.wav", vo, sr)
     nwords = sum(len(l["words"]) for l in lines)
     speech = sum(l["end"] - l["start"] for l in lines)
-    (out_dir / "timing.json").write_text(json.dumps({"slug": story["slug"], "duration": round(total, 3),
+    (out_dir / "timing.json").write_text(json.dumps({"slug": story["slug"], "duration": round(total, 3), "music": story.get("music"),
                                                      "lines": lines}, indent=1), encoding="utf-8")
     print(f"vo.wav {total:.1f}s, {nwords} words, {nwords / speech * 60:.0f} wpm speaking -> {out_dir}")
 

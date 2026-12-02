@@ -31,4 +31,6 @@ if ($StillsOnly) { exit 0 }
 
 Write-Host "[5/5] render -> out\$slug\$slug.mp4"
 $props = '{"slug":"' + $slug + '"}'
-npx remotion render src/index.ts ZackShort "out/$slug/$slug.mp4" --props=$props --gl=angle --codec=h264 --crf=18
+npx remotion render src/index.ts ZackShort "out/$slug/$slug.mp4" --props=$props --gl=angle --codec=h264 --crf=20 --concurrency=2 --timeout=180000
+Copy-Item "out/$slug/$slug.mp4" (Join-Path (Split-Path $PSScriptRoot -Parent) "$slug.mp4") -Force
+Write-Host "saved -> $(Split-Path $PSScriptRoot -Parent)$slug.mp4"
