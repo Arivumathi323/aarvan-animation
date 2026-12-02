@@ -1,0 +1,26 @@
+{
+  "name": "aarvan-animation",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zack-style 3D story shorts built in code with Remotion + three.js",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts ZackShort"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.1.2",
+    "@remotion/cli": "4.0.530",
+    "@remotion/three": "4.0.530",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.530",
+    "three": "0.176.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "^4.0.530",
+    "@remotion/renderer": "^4.0.530",
+    "@types/react": "19.1.2",
+    "@types/three": "0.176.0",
+    "typescript": "5.8.3"
+  }
+}

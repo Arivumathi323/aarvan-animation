@@ -1,0 +1,14 @@
+{
+  "slug": "round-windows",
+  "title": "Why airplane windows are round",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "lines": [
+    { "text": "The jet was cruising high above the sea, when suddenly, without any warning, it tore apart in midair.", "scene": "skyBreakup" },
+    { "text": "It was the Comet, the world's first jet airliner, and just months later, a second one broke apart the exact same way.", "scene": "secondComet" },
+    { "text": "So engineers sealed an entire Comet inside a giant tank of water, and pumped it up and down, again and again, like thousands of flights.", "scene": "waterTank" },
+    { "text": "Until finally, the metal split open, right at the corner of a window.", "scene": "crackCorner" },
+    { "text": "You see, the Comet's windows were almost square, and every flight pushed the stress into those sharp corners, until the metal gave way.", "scene": "stressCorners" },
+    { "text": "That's why every airplane window you've ever looked through is round.", "scene": "roundWindow" }
+  ]
+}
