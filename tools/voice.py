@@ -49,7 +49,7 @@ def main(story_path):
             e = np.convolve(np.where(e > 0.12, e, 0), [0.25, 0.5, 0.25], mode="same")
             env = [round(float(x), 3) for x in e]
         lines.append({
-            "i": i, "scene": line["scene"], "text": line["text"], "speaker": line.get("speaker", "narrator"), "env": env, "sfx": line.get("sfx", []),
+            "i": i, "scene": line["scene"], "text": line["text"], "speaker": line.get("speaker", "narrator"), "env": env, "sfx": line.get("sfx", []), "render": line.get("render"),
             "start": round(t, 3), "end": round(t + dur, 3),
             "words": [{"w": w, "start": round(t + bounds[k], 3), "end": round(t + bounds[k + 1], 3)}
                       for k, w in enumerate(words)],

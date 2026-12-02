@@ -12,8 +12,13 @@ export const ASSETS = {
     'ph/qwantani_dusk_2_puresky_4k.hdr',
     'ph/hangar_interior_2k.hdr',
     'ph/belfast_sunset_puresky_2k.hdr',
+    'ph/kloofendal_overcast_puresky_4k.hdr',
   ],
-  tex: ['ph/metal_plate_nor_gl_2k.jpg', 'ph/metal_plate_Rough_2k.jpg'],
+  tex: [
+    'ph/metal_plate_nor_gl_2k.jpg', 'ph/metal_plate_Rough_2k.jpg',
+    'ph/red_brick_03_Diffuse_2k.jpg', 'ph/red_brick_03_nor_gl_2k.jpg', 'ph/red_brick_03_Rough_2k.jpg',
+    'ph/cobblestone_01_Diffuse_2k.jpg', 'ph/cobblestone_01_nor_gl_2k.jpg', 'ph/cobblestone_01_Rough_2k.jpg',
+  ],
 };
 
 const loaded = new Map<string, THREE.Texture>();
@@ -25,7 +30,7 @@ const preloadAll = () => {
     new RGBELoader().loadAsync(staticFile(f)).then((t) => { t.mapping = THREE.EquirectangularReflectionMapping; loaded.set(f, t); }));
   const tex = ASSETS.tex.map((f) =>
     new THREE.TextureLoader().loadAsync(staticFile(f)).then((t) => {
-      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; loaded.set(f, t);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = /_Diffuse_/.test(f) ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; loaded.set(f, t);
     }));
   all = Promise.all([...hdr, ...tex]).then(() => undefined);
   return all;

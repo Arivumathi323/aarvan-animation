@@ -2,7 +2,7 @@
 
 export type Word = { w: string; start: number; end: number };
 export type Sfx = { src: string; cue?: string; offset?: number; vol?: number; until?: string; dur?: number };
-export type Line = { i: number; scene: string; text: string; start: number; end: number; words: Word[]; speaker?: 'owl' | 'narrator'; env?: number[] | null; sfx?: Sfx[] };
+export type Line = { i: number; scene: string; text: string; start: number; end: number; words: Word[]; speaker?: 'owl' | 'narrator'; env?: number[] | null; sfx?: Sfx[]; render?: 'blender' };
 export type Timing = { slug: string; duration: number; lines: Line[]; music?: { src: string; vol?: number } | null };
 
 export const FPS = 30;

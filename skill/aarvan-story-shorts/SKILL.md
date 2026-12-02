@@ -59,6 +59,9 @@ One React-three component per scene name, registered in `src/scenes/index.ts`. R
 - New HDRIs/textures: add to `tools/fetch_assets.py` AND `ASSETS` in `src/engine/assets.ts` (assets are preloaded before the canvas mounts; anything not listed throws).
 - The owl appears automatically on `speaker: "owl"` lines (big presenter on `owlHook`, corner explainer elsewhere; captions lift to 60% while he's in the corner). Keep the owl's head calm — see `references/owl.md`.
 
+### Blender hero shots (optional, 1–2 per video)
+When a moment needs real smoke/fire/fluid, destruction, people or ray-traced glass, mark that line `"render": "blender"` and write `blender/shots/<slug>.py` (a function per scene, timed with `ctx.cue`). It renders in Blender Eevee (~1 h per 6 s shot on this laptop), so keep it to the hero moments and tell Arivu the time. Read `references/blender.md` first.
+
 ## 4. Voice, timings, stills — then look
 
 ```powershell
@@ -85,3 +88,4 @@ Render runs at `--concurrency=2` (4 lost the WebGL context on this PC) and takes
 - `references/format.md` — measured numbers from the @zackdfilms and @peekaboo_kidz teardowns, captions, pacing.
 - `references/engine.md` — scene building blocks and look rules, with a scene template.
 - `references/owl.md` — owl rig, voice, placement and motion rules.
+- `references/blender.md` — Blender hero shots: when, how, timings, lessons.

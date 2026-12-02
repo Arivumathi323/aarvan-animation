@@ -5,3 +5,4 @@ voice-models/
 *.log
 public/ph/
 public/test/
+public/blender-demo/

@@ -14,9 +14,12 @@ HDRIS = {  # id: resolution
     "qwantani_dusk_2_puresky": "4k",               # scene 2: dusk
     "hangar_interior": "2k",                       # scene 3: water-tank test hangar
     "belfast_sunset_puresky": "2k",                # scene 6: view from the cabin window
+    "kloofendal_overcast_puresky": "4k",           # molasses-flood: grey winter sky over Boston
 }
 TEXTURES = {  # id: maps
     "metal_plate": ["Diffuse", "Rough", "nor_gl", "Metal"],
+    "red_brick_03": ["Diffuse", "Rough", "nor_gl"],    # molasses-flood: North End brick buildings
+    "cobblestone_01": ["Diffuse", "Rough", "nor_gl"],  # molasses-flood: street
 }
 
 def get(url):

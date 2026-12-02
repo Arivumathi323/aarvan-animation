@@ -113,8 +113,49 @@ def music(sec=44):
     x = lp_fast(x, 1200)
     return fade(norm(x, 0.7), 2.0, 3.0)
 
+# steel tank groan: slow pitch-wandering low tones + faint metal ticks
+def creak(sec=3.5):
+    tt = t(sec)
+    f = 62 + 9 * np.sin(2 * np.pi * 0.35 * tt) + 5 * np.sin(2 * np.pi * 0.9 * tt)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    groan = (np.sin(ph) + 0.5 * np.sin(2.01 * ph) + 0.25 * np.sin(3.02 * ph)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.28 * tt) ** 2)
+    n = rs.standard_normal(len(tt))
+    ticks = lp_fast(n * (rs.random(len(tt)) > 0.9995), 3000) * 8
+    return fade(norm(lp_fast(groan, 400) + ticks, 0.8), 0.4, 0.8)
+
+# rivets popping out like a machine gun: a fast rattle of sharp metal pings
+def rivets(sec=1.8):
+    tt = t(sec)
+    x = np.zeros_like(tt)
+    k, at = 0, 0.0
+    while at < sec - 0.3:
+        i = int(at * SR); lt = tt[i:] - at
+        f = 1400 + 900 * rs.random()
+        x[i:] += (rs.standard_normal(len(lt)) * np.exp(-lt * 90) + np.sin(2 * np.pi * f * lt) * np.exp(-lt * 30) * 0.5) * (0.6 + 0.4 * rs.random())
+        at += 0.045 + 0.05 * rs.random(); k += 1
+    return fade(norm(x, 0.9), 0.001, 0.25)
+
+# rushing wave: heavy low rumble + wet roar, swelling then fading
+def roar(sec=8):
+    tt = t(sec)
+    n = rs.standard_normal(len(tt))
+    env = np.minimum(1, tt / 0.6) * np.exp(-np.maximum(0, tt - 3) * 0.35)
+    x = (lp_fast(n, 90) * 3 + lp_fast(n, 700) * 0.6) * env + np.sin(2 * np.pi * 38 * tt) * env * 0.4
+    return fade(norm(x, 0.85), 0.05, 1.5)
+
+# warm summer evening: soft air + a few distant bird chirps
+def summer(sec=8):
+    tt = t(sec)
+    n = rs.standard_normal(len(tt))
+    x = lp_fast(n, 600) * 0.5
+    for at in [0.8, 1.1, 2.9, 3.15, 3.4, 5.6, 6.0]:
+        i = int(at * SR); lt = tt[i:i + int(0.12 * SR)] - at
+        x[i:i + len(lt)] += np.sin(2 * np.pi * (3200 + 1800 * lt / 0.12) * lt) * np.sin(np.pi * lt / 0.12) * 0.25
+    return fade(norm(x, 0.6), 0.6, 1.5)
+
 if __name__ == "__main__":
     print("making sfx ->", OUT)
     for name, fn in [("wind.wav", wind), ("boom.wav", boom), ("pump.wav", pump), ("hum.wav", hum),
-                     ("crack.wav", crack), ("cabin.wav", cabin), ("music.wav", music)]:
+                     ("crack.wav", crack), ("cabin.wav", cabin), ("music.wav", music),
+                     ("creak.wav", creak), ("rivets.wav", rivets), ("roar.wav", roar), ("summer.wav", summer)]:
         save(name, fn())

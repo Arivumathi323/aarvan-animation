@@ -1,0 +1,60 @@
+{
+  "slug": "molasses-flood",
+  "title": "The flood made of syrup",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "owlVoice": "am_puck",
+  "owlSpeed": 1.05,
+  "sources": [
+    "https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end",
+    "https://en.wikipedia.org/wiki/Great_Molasses_Flood",
+    "https://www.popsci.com/science/great-molasses-flood-boston/",
+    "https://www.boston.com/news/history/2016/11/24/slow-as-molasses-sweet-but-deadly-1919-disaster-explained/"
+  ],
+  "lines": [
+    {
+      "text": "Ever heard of a flood made of syrup? It moved faster than you could run.",
+      "scene": "owlHook",
+      "speaker": "owl",
+      "sfx": [{ "src": "wind", "vol": 0.25, "until": "molassesBurst" }]
+    },
+    {
+      "text": "In Boston, a giant steel tank stood by the harbor, holding over two million gallons of molasses.",
+      "scene": "molassesTank",
+      "sfx": [{ "src": "creak", "cue": "giant", "vol": 0.35 }]
+    },
+    {
+      "text": "It leaked so badly that the owners painted it brown, just to hide the drips.",
+      "scene": "molassesLeak",
+      "sfx": [{ "src": "creak", "cue": "leaked", "vol": 0.3 }]
+    },
+    {
+      "text": "But one warm January day, its rivets shot out like bullets, and the tank burst open.",
+      "scene": "molassesBurst",
+      "sfx": [
+        { "src": "rivets", "cue": "shot", "offset": -0.05, "vol": 0.75 },
+        { "src": "boom", "cue": "burst", "offset": -0.05, "vol": 0.8 }
+      ]
+    },
+    {
+      "text": "A brown wave taller than a house tore through the streets, crushing buildings and bending the train tracks.",
+      "scene": "molassesWave",
+      "sfx": [
+        { "src": "roar", "vol": 0.7, "until": "end" },
+        { "src": "crack", "cue": "bending", "offset": -0.03, "vol": 0.7 }
+      ]
+    },
+    {
+      "text": "You see, warm molasses flows fast when it's pushed hard. But in the cold winter air it thickened like glue, so anyone it caught couldn't escape.",
+      "scene": "molassesThicken",
+      "speaker": "owl",
+      "sfx": [{ "src": "wind", "vol": 0.2, "until": "end" }]
+    },
+    {
+      "text": "Twenty-one people died that day, and for decades after, people said the street still smelled sweet on hot summer days.",
+      "scene": "molassesToday",
+      "sfx": [{ "src": "summer", "vol": 0.35 }]
+    }
+  ],
+  "music": { "src": "music", "vol": 0.16 }
+}

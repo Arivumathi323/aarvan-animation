@@ -1,19 +1,20 @@
 import React from 'react';
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
 import { Captions } from './Captions';
-import { SCENES } from './scenes';
+import { sceneFor } from './scenes';
 import { cue, FPS, Timing } from './lib';
 import { usePreload } from './engine/assets';
 import { OwlHost } from './characters/Owl';
 
 export type ZackProps = { slug: string; timing: Timing | null };
 
-const SceneHost: React.FC<{ name: string; line: Timing['lines'][number]; start: number; dur: number }> = ({ name, line, start, dur }) => {
+const SceneHost: React.FC<{ slug: string; name: string; line: Timing['lines'][number]; start: number; dur: number }> = ({ slug, name, line, start, dur }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const Scene = SCENES[name];
+  if (line.render === 'blender') return <BlenderShot slug={slug} name={name} />;
+  const Scene = sceneFor(slug, name);
   const ready = usePreload();
   if (!ready) return null;
   const hookBlur = name === 'owlHook' ? 7 * Math.min(1, Math.max(0, (dur - 0.15 - frame / FPS) / 0.45)) : 0;
@@ -31,6 +32,15 @@ const SceneHost: React.FC<{ name: string; line: Timing['lines'][number]; start: 
     </AbsoluteFill>
   );
 };
+
+/** a Blender hero shot (blender/render_shot.py -> public/<slug>/blender/<scene>.mp4), already timed to the line;
+ *  a light vignette + grain keep it matched to the three.js scenes' FilmLook */
+const BlenderShot: React.FC<{ slug: string; name: string }> = ({ slug, name }) => (
+  <AbsoluteFill>
+    <OffthreadVideo src={staticFile(`${slug}/blender/${name}.mp4`)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+    <AbsoluteFill style={{ background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.35) 100%)' }} />
+  </AbsoluteFill>
+);
 
 /** the owl host on screen for his own lines: big presenter for the hook, smaller corner explainer later */
 const OwlOnLine: React.FC<{ line: Timing['lines'][number]; start: number; len: number }> = ({ line, start, len }) => {
@@ -67,7 +77,7 @@ export const ZackShort: React.FC<ZackProps> = ({ slug, timing }) => {
         const len = Math.round(end * FPS) - from;
         return (
           <Sequence key={i} from={from} durationInFrames={i + 1 < lines.length ? len : total - from} name={line.scene}>
-            <SceneHost name={line.scene} line={line} start={start} dur={end - start} />
+            <SceneHost slug={slug} name={line.scene} line={line} start={start} dur={end - start} />
             {line.speaker === 'owl' && <OwlOnLine line={line} start={start} len={len} />}
           </Sequence>
         );
